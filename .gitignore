@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Evaluation and benchmark artifacts (kept out of the source repo)
+evals/results/
+evals/*-workspace/
+*.benchmark.json
+feedback.json
+
+# Local packaging output
+*.skill
+dist/
+build/
+
+# OS / shell noise
+*.log
+nohup.out
+
+# Project-local scratch
+.cache/

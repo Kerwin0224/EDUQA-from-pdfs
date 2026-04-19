@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA from PDFs"
+  short_description: "Turn paired question/answer PDFs into audited QA JSONL"
+  default_prompt: "Use $qa-from-pdfs to pair a question PDF and a separate answer PDF into reviewed QA JSONL, especially for large workbook-style files with sparse questions, dense answers, and strict work/final path management."

@@ -1,0 +1,35 @@
+{
+  "skill_name": "qa-from-pdfs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我在 resources/Jiaozi 里有两个 PDF：JiaoziQuestion.pdf 和 JiaoziAnswer.pdf。请把它们整理成 QA JSONL，答案页很密、题目页很稀疏。",
+      "expected_output": "Creates QA/Jiaozi/work/ structure, builds structure_index.json and matching_plan.json before extraction, writes per-unit QA files, publishes a descriptive final JSONL at QA/Jiaozi/ root, preserves review queue for uncertain matches.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "解析已经跑完了，QA/Yiben/work/parsed/ 下面的 full.md 都在。直接从已有解析结果继续，把配对做完。",
+      "expected_output": "Reads progress.json, skips Phase 0-2, builds or refreshes structure_index.json with completeness check, builds matching_plan.json, extracts QA pairs unit by unit with sliding windows, writes progress after each unit.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这次的习题册有跨页大题，答案册里一个答案区间会覆盖多个章节。请给我一个通用的配对方案，低置信度结果必须落到 review queue。",
+      "expected_output": "Uses structure index → matching plan → sliding-window adjudication pipeline. Handles many-to-many answer section mapping. Surfaces low-confidence and unanswered items into review_queue.jsonl with needs_review: true.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "帮我检查一下 QA/Yiben 项目的状态，看看哪些还没完成，还有多少 unanswered。",
+      "expected_output": "Reads progress.json, runs qa-audit.py or manually inspects structure_index coverage, counts answered vs unanswered, reports review queue size.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "这份题目 markdown 里除了真正题号，还有很多材料内部的编号和 OCR 噪声。请只提取顶层题目，编号歧义写进 review queue。",
+      "expected_output": "Uses question_type inference patterns, distinguishes top-level questions from embedded numbered lists, handles OCR variants, records ambiguity in review queue.",
+      "files": []
+    }
+  ]
+}
